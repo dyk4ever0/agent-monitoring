@@ -48,7 +48,6 @@ deploy_agent() {
     log_info "모니터링 에이전트 배포 중..."
     
     # 환경 변수 설정
-    export CENTRAL_LOKI_URL="http://$MONITORING_SERVER_IP:3100"
     export HOSTNAME=$(hostname)
     
     # 에이전트용 Docker Compose 실행
@@ -56,7 +55,6 @@ deploy_agent() {
     
     log_info "모니터링 에이전트가 시작되었습니다."
     log_info "Node Exporter: http://localhost:9100"
-    log_info "Promtail: http://localhost:9080"
 }
 
 # 상태 확인
