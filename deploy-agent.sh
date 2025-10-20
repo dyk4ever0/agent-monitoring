@@ -52,7 +52,7 @@ deploy_agent() {
     export HOSTNAME=$(hostname)
     
     # 에이전트용 Docker Compose 실행
-    docker compose -f agent-compose.yml up -d
+    docker-compose -f agent-compose.yml up -d
     
     log_info "모니터링 에이전트가 시작되었습니다."
     log_info "Node Exporter: http://localhost:9100"
@@ -63,7 +63,7 @@ deploy_agent() {
 check_status() {
     log_info "에이전트 상태 확인 중..."
     
-    docker compose -f agent-compose.yml ps
+    docker-compose -f agent-compose.yml ps
 }
 
 # 로그 확인
@@ -71,9 +71,9 @@ show_logs() {
     local service=${1:-""}
     
     if [ -n "$service" ]; then
-        docker compose -f agent-compose.yml logs -f "$service"
+        docker-compose -f agent-compose.yml logs -f "$service"
     else
-        docker compose -f agent-compose.yml logs -f
+        docker-compose -f agent-compose.yml logs -f
     fi
 }
 
@@ -81,7 +81,7 @@ show_logs() {
 stop_agent() {
     log_info "모니터링 에이전트 중지 중..."
     
-    docker compose -f agent-compose.yml down
+    docker-compose -f agent-compose.yml down
     log_info "모니터링 에이전트가 중지되었습니다."
 }
 

@@ -37,8 +37,10 @@ services:
       - ./config/promtail-config.yaml:/etc/promtail/config.yml
       - /var/log:/var/log:ro
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /home/ubuntu/predict-2-after/logs:/home/ubuntu/predict-2-after/logs:ro
     command:
       - "-config.file=/etc/promtail/config.yml"
+      - "-config.expand-env=true"
     networks:
       - monitoring
     restart: unless-stopped

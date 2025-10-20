@@ -9,57 +9,41 @@ clients:
   - url: http://${CENTRAL_LOKI_URL}/loki/api/v1/push
 
 scrape_configs:
-  - job_name: varlogs
+  - job_name: predict-2-QA
     static_configs:
       - targets:
           - localhost
         labels:
-          job: varlogs
-          __path__: /var/log/utils_logs/coach_assistant.log
+          job: predict-2-QA
+          service: predict-2-QA
+          host: ${HOSTNAME:-predict-2-QA}
+          __path__: /home/ubuntu/predict-2-after/logs/app.log*
       - targets:
           - localhost
         labels:
-          job: varlogs
-          __path__: /var/log/utils_logs/meal_record.log
-      - targets:
-          - localhost
-        labels:
-          job: varlogs
-          __path__: /var/log/utils_logs/app.log
-
-  # FastAPI 애플리케이션 로그 (실제 경로)
-  - job_name: fastapi
+          job: predict-2-QA
+          service: predict-2-QA
+          host: ${HOSTNAME:-predict-2-QA}
+          __path__: /home/ubuntu/predict-2-after/logs/app.log*
+          
+  # 시스템 로그
+  - job_name: system
     static_configs:
       - targets:
           - localhost
         labels:
-          job: fastapi
-          service: ${SERVICE_NAME:-fastapi}
-          host: ${HOSTNAME:-unknown}
-          __path__: /var/log/fastapi/*.log
-
-  # Coach Assistant 서버 로그
-  - job_name: coach-assistant
-    static_configs:
+          job: system
+          service: ${SERVICE_NAME:-predict-2-QA}
+          host: ${HOSTNAME:-predict-2-QA}
+          __path__: /var/log/syslog
       - targets:
           - localhost
         labels:
-          job: coach-assistant
-          service: coach-assistant
-          host: ${HOSTNAME:-unknown}
-          __path__: /var/log/coach-assistant/*.log
-
-  # Predict 서버 로그
-  - job_name: predict-server
-    static_configs:
-      - targets:
-          - localhost
-        labels:
-          job: predict-server
-          service: predict-server
-          host: ${HOSTNAME:-unknown}
-          __path__: /var/log/predict-server/*.log
-
+          job: system
+          service: ${SERVICE_NAME:-predict-2-QA}
+          host: ${HOSTNAME:-predict-2-QA}
+          __path__: /var/log/auth.log
+          
   # Docker 컨테이너 로그
   - job_name: docker
     static_configs:
@@ -67,6 +51,6 @@ scrape_configs:
           - localhost
         labels:
           job: docker
-          service: ${SERVICE_NAME:-fastapi}
-          host: ${HOSTNAME:-unknown}
-          __path__: /var/lib/docker/containers/*/*-json.log 
+          service: ${SERVICE_NAME:-predict-2-QA}
+          host: ${HOSTNAME:-predict-2-QA}
+          __path__: /var/lib/docker/containers/*/*-json.log
